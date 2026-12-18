@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haloworld Web App Template</title>
+    <link rel="stylesheet" href="../haloworld/css/haloworld.css">
+</head>
+<body>
+    <header style="padding: 16px; border-bottom: 1px solid #ddd; display:flex; justify-content:space-between;">
+        <h1 data-i18n="app.title">표준 게시판 템플릿</h1>
+        <div>
+            <button type="button" id="btnLangKo">한국어</button>
+            <button type="button" id="btnLangEn">English</button>
+            <button type="button" id="btnGoList" data-i18n="menu.list">목록</button>
+            <button type="button" id="btnGoWrite" data-i18n="menu.write">글쓰기</button>
+        </div>
+    </header>
+
+    <!-- 좌우 스와이프 페이지 컨테이너 (0: 목록 페이지, 1: 등록/상세 페이지) -->
+    <main id="appSwipeView" class="hw-swipe-container">
+        <!-- 페이지 1: 게시판 목록 -->
+        <section class="hw-swipe-page" data-menu="list" style="padding: 20px;">
+            <table border="1" width="100%" style="border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th data-i18n="col.no">번호</th>
+                        <th data-i18n="col.title">제목</th>
+                        <th data-i18n="col.writer">작성자</th>
+                        <th data-i18n="col.date">작성일</th>
+                    </tr>
+                </thead>
+                <tbody id="boardTbody"></tbody>
+            </table>
+
+            <!-- 행 렌더링용 HTML Template -->
+            <template id="boardRowTpl">
+                <tr>
+                    <td data-bind="id"></td>
+                    <td data-bind="title"></td>
+                    <td data-bind="writer"></td>
+                    <td data-bind="createdAt"></td>
+                </tr>
+            </template>
+
+            <!-- 구형 페이지 네비게이션바 -->
+            <div id="boardPagination"></div>
+            <!-- 상하 무한스크롤 감지용 센티널 -->
+            <div id="scrollSentinel" style="height: 20px;"></div>
+        </section>
+
+        <!-- 페이지 2: 게시글 작성 (개인정보 암호화 + 분할 파일 업로드) -->
+        <section class="hw-swipe-page" data-menu="write" style="padding: 20px;">
+            <h2 data-i18n="write.heading">게시글 등록</h2>
+            <form id="writeForm">
+                <div><label data-i18n="col.title">제목</label>: <input type="text" name="title" required></div>
+                <div><label data-i18n="col.writer">작성자</label>: <input type="text" name="writer" required></div>
+                <div><label data-i18n="col.phone">연락처(암호화)</label>: <input type="text" name="phone" required></div>
+                <div><label data-i18n="col.file">대용량 첨부</label>: <input type="file" id="attachFile"></div>
+                <button type="submit" data-i18n="btn.save">저장하기</button>
+            </form>
+        </section>
+    </main>
+
+    <script type="module" src="./js/boardApp.js"></script>
+</body>
+</html>
